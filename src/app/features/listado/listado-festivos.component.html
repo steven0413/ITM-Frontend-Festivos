@@ -1,0 +1,87 @@
+<div class="contenedor-listado">
+  <div class="tarjeta-formulario">
+    <div class="encabezado-tarjeta">
+      <h2>
+        <span class="icono"></span>
+        Listado de Festivos por Anio
+      </h2>
+      <p>Consulta todos los dias festivos de un pais para un anio especifico</p>
+    </div>
+
+    <div class="contenido-tarjeta">
+      <form [formGroup]="formulario" (ngSubmit)="obtenerFestivos()">
+        <div class="fila-formulario">
+          <div class="campo-formulario">
+            <label>Pais</label>
+            <select formControlName="paisId" required>
+              <option value="">Seleccione un pais</option>
+              <option *ngFor="let pais of paises" [value]="pais.id">
+                {{ pais.nombre }}
+              </option>
+            </select>
+            <div class="mensaje-error" *ngIf="formulario.get('paisId')?.hasError('required') && formulario.get('paisId')?.touched">
+              Debe seleccionar un pais
+            </div>
+          </div>
+
+          <div class="campo-formulario">
+            <label>Anio</label>
+            <input type="number" formControlName="anio" min="1900" max="2100" required>
+            <div class="mensaje-error" *ngIf="formulario.get('anio')?.hasError('required') && formulario.get('anio')?.touched">
+              El anio es requerido
+            </div>
+          </div>
+        </div>
+
+        <div class="fila-botones">
+          <button 
+            type="submit"
+            [disabled]="cargando || formulario.invalid">
+            <span *ngIf="!cargando"> Obtener Festivos</span>
+            <span *ngIf="cargando"> Cargando...</span>
+          </button>
+        </div>
+      </form>
+
+      <div *ngIf="festivos.length > 0" class="contenedor-tabla">
+        <div class="encabezado-resultados">
+          <h3>Festivos encontrados: {{ festivos.length }}</h3>
+        </div>
+        
+        <table class="tabla-datos">
+          <thead>
+            <tr>
+              <th>Festivo</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let festivo of festivos">
+              <td>{{ festivo.nombre }}</td>
+
+              <td>{{ formatearFecha(festivo.fecha) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="festivos.length === 0 && !cargando && formulario.get('paisId')?.value" class="sin-resultados">
+        <div class="tarjeta-informativa">
+          <div class="contenido-informativo">
+            <span>?</span>
+            <p>No se encontraron festivos para los criterios seleccionados.</p>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="error" class="contenedor-error">
+        <div class="tarjeta-error">
+          <div class="contenido-error">
+            <span></span>
+            <span>{{ error }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

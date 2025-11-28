@@ -1,0 +1,99 @@
+<div class="contenedor-verificacion">
+  <div class="tarjeta-formulario">
+    <div class="encabezado-tarjeta">
+      <h2>
+        <span class="icono"></span>
+        Verificar Fecha Festiva
+      </h2>
+      <p>Consulta si una fecha especifica es festiva en un pais</p>
+    </div>
+
+    <div class="contenido-tarjeta">
+      <form [formGroup]="formulario" (ngSubmit)="verificarFecha()">
+        <div class="fila-formulario">
+          <div class="campo-formulario">
+            <label>Pais</label>
+            <select formControlName="paisId" required>
+              <option value="">Seleccione un pais</option>
+              <option *ngFor="let pais of paises" [value]="pais.id">
+                {{ pais.nombre }}
+              </option>
+            </select>
+            <div class="mensaje-error" *ngIf="formulario.get('paisId')?.hasError('required') && formulario.get('paisId')?.touched">
+              Debe seleccionar un pais
+            </div>
+          </div>
+
+          <div class="campo-formulario">
+            <label>Anio</label>
+            <input type="number" formControlName="anio" min="1900" max="2100" required>
+            <div class="mensaje-error" *ngIf="formulario.get('anio')?.hasError('required') && formulario.get('anio')?.touched">
+              El anio es requerido
+            </div>
+          </div>
+
+          <div class="campo-formulario">
+            <label>Mes</label>
+            <input type="number" formControlName="mes" min="1" max="12" required>
+            <div class="mensaje-error" *ngIf="formulario.get('mes')?.hasError('required') && formulario.get('mes')?.touched">
+              El mes es requerido
+            </div>
+          </div>
+
+          <div class="campo-formulario">
+            <label>Dia</label>
+            <input type="number" formControlName="dia" min="1" max="31" required>
+            <div class="mensaje-error" *ngIf="formulario.get('dia')?.hasError('required') && formulario.get('dia')?.touched">
+              El dia es requerido
+            </div>
+          </div>
+        </div>
+
+        <div class="fila-botones">
+          <button 
+            type="submit"
+            [disabled]="cargando || formulario.invalid">
+            <span *ngIf="!cargando"> Verificar Fecha</span>
+            <span *ngIf="cargando"> Verificando...</span>
+          </button>
+
+          <button 
+            type="button"
+            (click)="limpiarFormulario()"
+            [disabled]="cargando">
+             Limpiar
+          </button>
+        </div>
+      </form>
+
+      <div *ngIf="resultado" class="contenedor-resultado">
+        <div [class]="resultado.esFestivo ? 'resultado-festivo' : 'resultado-no-festivo'">
+          <div class="contenido-resultado">
+            <span class="icono-resultado">
+              {{ resultado.esFestivo ? '' : '' }}
+            </span>
+            <div class="texto-resultado">
+              <h3>{{ resultado.esFestivo ? '¿Es Festivo!' : 'No es Festivo' }}</h3>
+              <p *ngIf="resultado.esFestivo">
+                <strong>{{ resultado.festivo }}</strong><br>
+                Fecha: {{ resultado.fecha | date:'fullDate' }}
+              </p>
+              <p *ngIf="!resultado.esFestivo">
+                La fecha consultada no corresponde a un dia festivo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="error" class="contenedor-error">
+        <div class="tarjeta-error">
+          <div class="contenido-error">
+            <span></span>
+            <span>{{ error }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<div class="contenedor-aplicacion">
+  <header class="encabezado-principal">
+    <div class="contenido-encabezado">
+      <div class="seccion-marca">
+        <span class="icono-marca">??</span>
+        <span class="texto-marca">{{ titulo }}</span>
+      </div>
+      
+      <nav class="navegacion">
+        <a 
+          *ngFor="let item of itemsMenu"
+          [routerLink]="item.ruta"
+          routerLinkActive="active-link"
+          class="enlace-navegacion">
+          <span>{{ item.icono }}</span>
+          {{ item.etiqueta }}
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenido-principal">
+    <router-outlet></router-outlet>
+  </main>
+</div>
